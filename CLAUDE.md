@@ -90,3 +90,11 @@ The `ci.yml` workflow runs six parallel jobs:
     base-url: https://owner.github.io/repo
     token: ${{ secrets.GITHUB_TOKEN }}
 ```
+
+## Dependency Updates (Dependabot)
+
+- Dependabot checks GitHub Actions (workflows and `action.yml`) weekly with a 7-day cooldown.
+- `.github/workflows/dependabot-auto-merge.yml` enables auto-merge (squash) on every Dependabot PR
+  **except semver-major updates**; the PR merges once the required `All checks passed` check passes
+  (ruleset `main`). Consumers pin this action by SHA, so changes only reach them through a new release.
+- semver-major updates are reviewed and merged manually.
